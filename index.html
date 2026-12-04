@@ -262,6 +262,23 @@ footer .wrap{border-top:1px solid #333;padding-top:22px;display:flex;justify-con
 /* reveal */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
+.inst{padding:100px 0 90px;overflow:hidden;background:#fff}
+.instrow{overflow:hidden;margin-top:34px}
+.insttrack{display:flex;gap:22px;width:max-content;animation:instmove 120s linear infinite}
+.instrow:hover .insttrack,.instrow:focus-within .insttrack{animation-play-state:paused}
+.insttrack figure{margin:0;flex:0 0 auto}
+.insttrack button{all:unset;cursor:zoom-in;display:block}
+.insttrack img{height:clamp(240px,36vw,420px);width:auto;max-width:none;display:block;user-select:none;background:var(--mat)}
+.insttrack figcaption{font-size:14px;margin-top:10px;max-width:34ch;line-height:1.35}
+.insttrack figcaption b{display:block;font-weight:600}
+.insttrack figcaption span{color:var(--muted);font-size:13px}
+.insttrack button:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+@keyframes instmove{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.instrow{overflow-x:auto}.insttrack{animation:none}}
+.instzoom{position:fixed;inset:0;z-index:200;background:rgba(10,10,10,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.instzoom[hidden]{display:none}
+.instzoom img{max-width:100%;max-height:calc(100% - 60px);object-fit:contain}
+.instzoom p{color:#fff;font-size:14px;margin:12px 0 0;text-align:center}
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:60;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) 400px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
 .lb.open{opacity:1;visibility:visible}
@@ -386,6 +403,15 @@ footer .wrap{border-top:1px solid #333;padding-top:22px;display:flex;justify-con
 <div class="grid" id="grid"></div></section>
 
 <div class="drips" id="drips1" aria-hidden="true"><div class="band"></div><span class="d" style="left:1.5%;width:10px;--h:20px;transition-delay:0.69s"></span><span class="d" style="left:4.9%;width:14px;--h:100px;transition-delay:0.33s"></span><span class="d" style="left:10.4%;width:6px;--h:80px;transition-delay:0.34s"></span><span class="d" style="left:13.9%;width:12px;--h:100px;transition-delay:0.37s"></span><span class="d" style="left:18.0%;width:14px;--h:20px;transition-delay:0.33s"></span><span class="d" style="left:22.1%;width:14px;--h:20px;transition-delay:0.55s"></span><span class="d" style="left:27.8%;width:14px;--h:115px;transition-delay:0.41s"></span><span class="d" style="left:33.7%;width:8px;--h:100px;transition-delay:0.73s"></span><span class="d" style="left:39.5%;width:14px;--h:115px;transition-delay:0.62s"></span><span class="d" style="left:46.4%;width:12px;--h:20px;transition-delay:0.52s"></span><span class="d" style="left:50.6%;width:8px;--h:14px;transition-delay:0.35s"></span><span class="d" style="left:55.1%;width:12px;--h:20px;transition-delay:0.47s"></span><span class="d" style="left:63.0%;width:6px;--h:45px;transition-delay:0.75s"></span><span class="d" style="left:66.8%;width:12px;--h:115px;transition-delay:0.35s"></span><span class="d" style="left:72.6%;width:10px;--h:60px;transition-delay:0.66s"></span><span class="d" style="left:78.5%;width:12px;--h:30px;transition-delay:0.87s"></span><span class="d" style="left:83.9%;width:6px;--h:115px;transition-delay:0.49s"></span><span class="d" style="left:89.7%;width:12px;--h:80px;transition-delay:0.83s"></span><span class="d" style="left:94.5%;width:12px;--h:100px;transition-delay:0.37s"></span><span class="d" style="left:97.8%;width:10px;--h:45px;transition-delay:0.54s"></span></div>
+
+<section class="inst" id="installazioni">
+<div class="wrap">
+<div class="label rv">Installazioni</div>
+<h2 class="h rv">Le installazioni</h2>
+</div>
+<div class="instrow"><div class="insttrack" id="insttrack"></div></div>
+<div class="instzoom" id="instzoom" hidden><img id="instzimg" alt=""><p id="instzcap"></p></div>
+</section>
 
 <section class="life" id="nella-vita">
 <div class="wrap">
@@ -576,6 +602,13 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return
 let tx=null,ty=null;const lbs=$('lbstg');
 lbs.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 lbs.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);tx=null});
+/* installazioni */
+const INST=[{"t": "Intrusi", "y": "2025", "l": "Castello Ducale, Ceglie Messapica", "sn": "34", "img": "opere/installazioni/0034.webp", "th": "opere/installazioni/0034-mini.webp"}, {"t": "www.unbambinoonline.com", "y": "2017", "l": "", "sn": "21", "img": "opere/installazioni/0021.webp", "th": "opere/installazioni/0021-mini.webp"}, {"t": "X-Y", "y": "", "l": "", "sn": "74", "img": "opere/installazioni/0074.webp", "th": "opere/installazioni/0074-mini.webp"}, {"t": "Prigioniero delle mie debolezze", "y": "2015", "l": "", "sn": "19", "img": "opere/installazioni/0019.webp", "th": "opere/installazioni/0019-mini.webp"}, {"t": "Senza titolo (gabbietta con uccellino)", "y": "", "l": "", "sn": "69", "img": "opere/installazioni/0069.webp", "th": "opere/installazioni/0069-mini.webp"}, {"t": "Creazione", "y": "", "l": "", "sn": "79", "img": "opere/installazioni/0079.webp", "th": "opere/installazioni/0079-mini.webp"}, {"t": "Senza titolo (bambina con cuori)", "y": "2025", "l": "Castello Ducale, Ceglie Messapica", "sn": "35", "img": "opere/installazioni/0035.webp", "th": "opere/installazioni/0035-mini.webp"}, {"t": "Senza titolo (manichini con maschera)", "y": "", "l": "Palazzo Tanzarella, Ostuni", "sn": "", "img": "opere/installazioni/nuova-8.webp", "th": "opere/installazioni/nuova-8-mini.webp"}, {"t": "L'inganno (Europa progetto fallito)", "y": "2017", "l": "", "sn": "75", "img": "opere/installazioni/0075.webp", "th": "opere/installazioni/0075-mini.webp"}];
+{const tr=$('insttrack'),z=$('instzoom'),cap=g=>[g.y,g.l,g.sn?'AdL '+g.sn:''].filter(Boolean).join(' · ');
+ const one=INST.map((g,i)=>`<figure><button type="button" data-i="${i}" aria-label="${esc(g.t)}, ingrandisci"><img src="${g.th}" alt="${esc(g.t)}, installazione di Angela Di Latte" loading="lazy" decoding="async" draggable="false"></button><figcaption><b>${esc(g.t)}</b><span>${esc(cap(g))}</span></figcaption></figure>`).join('');
+ tr.innerHTML=one+one.replace(/<button type="button"/g,'<button type="button" tabindex="-1" aria-hidden="true"');
+ tr.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const g=INST[+b.dataset.i];$('instzimg').src=g.img;$('instzimg').alt=g.t;$('instzcap').textContent=g.t+(cap(g)?' · '+cap(g):'');z.hidden=false});
+ z.addEventListener('click',()=>{z.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')z.hidden=true})}
 render();watch(document);
 </script>
 </body>
