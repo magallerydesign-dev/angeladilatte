@@ -71,6 +71,9 @@ a{color:inherit}
 #loader .lg{position:relative;z-index:2}
 #loader .scr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;opacity:.92}
 #loader .words a span{background:rgba(255,255,255,.9);padding:0 .14em}
+#loader:not(.lgon) .lg{visibility:hidden}
+#loader:not(.lgon) .lg *{animation-play-state:paused!important}
+#loader .lg{transition:opacity .6s}
 #loader .words{position:absolute;inset:0;z-index:1}
 #loader .fig{cursor:pointer}
 #loader .words a{position:absolute;font-family:Syne,sans-serif;font-weight:700;text-transform:uppercase;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap;opacity:0;transform:translate(calc(var(--dx)*40px),0) rotate(var(--r,0deg));transition:opacity .9s var(--ease),transform 1.1s var(--ease),color .25s;z-index:1}
@@ -503,7 +506,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 let readyDone=false,seen=null;try{seen=sessionStorage.getItem('adl');sessionStorage.setItem('adl','1')}catch(e){}
 function ready(){if(readyDone)return;readyDone=true;$('loader').classList.add('done');document.body.classList.remove('lock');document.body.classList.add('ready');document.querySelector('.hero .sig').classList.add('go');startSpray();}
 const LD=$('loader');
-function drawScratch(){const cv=$('scr');if(!cv||!cv.getContext)return;const DUR=11000;
+function drawScratch(fin){let ended=false;const end=()=>{if(ended)return;ended=true;fin()};const cv=$('scr');if(!cv||!cv.getContext)return end();const DUR=9000;LD.addEventListener('click',e=>{if(!LD.classList.contains('lgon')&&!e.target.closest('a,button')){skip=true}});let skip=false;
  const ld=s=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=s});
  Promise.all([ld('img/scratch/foglio.webp'),ld('img/scratch/tempi.png')]).then(([a,b])=>{
   const W=a.naturalWidth,H=a.naturalHeight,N=W*H;cv.width=W;cv.height=H;const ctx=cv.getContext('2d');
@@ -512,15 +515,14 @@ function drawScratch(){const cv=$('scr');if(!cv||!cv.getContext)return;const DUR
   let M=0;const tv=new Uint16Array(N),idx=[];for(let i=0;i<N;i++){const v=t[i*4]*256+t[i*4+1];if(v<65535){tv[i]=v;idx.push(i);if(v>M)M=v}}
   const ord=Int32Array.from(idx).sort((x,y)=>tv[x]-tv[y]);
   const out=ctx.createImageData(W,H);out.data.fill(255);ctx.putImageData(out,0,0);const d=out.data;let j=0;const t0=performance.now();
-  const step=now=>{if(readyDone)return;const lim=Math.min(1,(now-t0)/DUR)*M;let any=false;
+  const step=now=>{if(readyDone)return;const lim=skip?M:Math.min(1,(now-t0)/DUR)*M;let any=false;
    while(j<ord.length&&tv[ord[j]]<=lim){const p=ord[j]*4;d[p]=d[p+1]=d[p+2]=ink[p];j++;any=true}
-   if(any)ctx.putImageData(out,0,0);if(j<ord.length)requestAnimationFrame(step)};
-  requestAnimationFrame(step)}).catch(()=>{})}
+   if(any)ctx.putImageData(out,0,0);if(j<ord.length)requestAnimationFrame(step);else end()};
+  requestAnimationFrame(step)}).catch(end)}
 function enter(hash){ready();if(hash){const t=document.querySelector(hash);if(t)setTimeout(()=>t.scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:450)}}
 if(seen||location.hash){LD.style.display='none';setTimeout(ready,60)}
 else{
- if(RM){LD.classList.add('menu')}else{document.querySelector('#loader .sig').classList.add('go');setTimeout(()=>LD.classList.add('menu'),3600)}
- drawScratch();
+ if(RM){LD.classList.add('lgon','menu')}else{drawScratch(()=>{LD.classList.add('lgon');document.querySelector('#loader .sig').classList.add('go');setTimeout(()=>LD.classList.add('menu'),2700)})}
  LD.querySelectorAll('.words a').forEach(a=>{a.innerHTML='<span>'+a.textContent+'</span>';a.addEventListener('click',e=>{e.preventDefault();enter(a.getAttribute('href'))})});
  $('enter').addEventListener('click',()=>enter());
  LD.querySelector('.fig').addEventListener('click',()=>{LD.classList.contains('menu')?enter():LD.classList.add('menu')});
